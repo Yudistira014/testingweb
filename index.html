@@ -31,15 +31,17 @@
   box-sizing: inherit;
 }
 
-html, body {
+html {
   min-height: 100%;
   margin: 0;
+  background: var(--bg-deep);
 }
 
 body {
   position: relative;
   min-height: 100dvh;
-  background: var(--bg-deep);
+  margin: 0;
+  background: transparent;
   color: var(--ivory);
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   overflow: hidden;
@@ -52,7 +54,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(circle at 16% 16%, rgba(232, 69, 114, 0.24), transparent 46%),
