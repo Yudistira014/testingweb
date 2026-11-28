@@ -39,12 +39,7 @@ html, body {
 body {
   position: relative;
   min-height: 100dvh;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 77, 121, 0.20), transparent 45%),
-    radial-gradient(circle at 80% 25%, rgba(200, 162, 255, 0.16), transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(246, 211, 139, 0.12), transparent 50%),
-    radial-gradient(ellipse at 50% 35%, var(--bg-glow) 0%, var(--bg-mid) 48%, var(--bg-deep) 100%);
-  background-attachment: fixed;
+  background: var(--bg-deep);
   color: var(--ivory);
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   overflow: hidden;
@@ -52,54 +47,68 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 77, 121, 0.20), transparent 46%),
+    radial-gradient(circle at 80% 25%, rgba(200, 162, 255, 0.16), transparent 46%),
+    radial-gradient(circle at 50% 85%, rgba(246, 211, 139, 0.12), transparent 52%),
+    radial-gradient(ellipse at 50% 35%, var(--bg-glow) 0%, var(--bg-mid) 48%, var(--bg-deep) 100%);
+}
+
 body.revealed {
   overflow-x: hidden;
   overflow-y: auto;
 }
 
-/* Latar belakang aurora & bokeh lembut */
+/* Latar belakang aurora lembut tanpa filter blur berat */
 .aurora {
   position: fixed;
-  inset: -20%;
+  inset: -15%;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  contain: strict;
 }
 
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(75px);
-  opacity: 0.42;
-  animation: drift 16s ease-in-out infinite alternate;
+  opacity: 0.48;
+  will-change: transform;
+  animation: drift 18s ease-in-out infinite alternate;
 }
 
 .orb-1 {
-  width: 42vmax;
-  height: 42vmax;
-  background: radial-gradient(circle, rgba(255, 77, 121, 0.55), transparent 70%);
-  top: 5%;
-  left: 8%;
+  width: 52vmax;
+  height: 52vmax;
+  background: radial-gradient(circle, rgba(255, 77, 121, 0.34) 0%, rgba(255, 77, 121, 0.12) 38%, transparent 70%);
+  top: 0%;
+  left: 4%;
 }
 
 .orb-2 {
-  width: 38vmax;
-  height: 38vmax;
-  background: radial-gradient(circle, rgba(246, 211, 139, 0.35), transparent 70%);
-  bottom: 8%;
-  right: 8%;
-  animation-delay: -5s;
-  animation-duration: 20s;
+  width: 48vmax;
+  height: 48vmax;
+  background: radial-gradient(circle, rgba(246, 211, 139, 0.24) 0%, rgba(246, 211, 139, 0.08) 40%, transparent 70%);
+  bottom: 2%;
+  right: 4%;
+  animation-delay: -6s;
+  animation-duration: 22s;
 }
 
 .orb-3 {
-  width: 34vmax;
-  height: 34vmax;
-  background: radial-gradient(circle, rgba(192, 132, 252, 0.40), transparent 70%);
-  top: 42%;
-  left: 52%;
-  animation-delay: -10s;
-  animation-duration: 24s;
+  width: 44vmax;
+  height: 44vmax;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.26) 0%, rgba(192, 132, 252, 0.09) 40%, transparent 70%);
+  top: 38%;
+  left: 48%;
+  animation-delay: -11s;
+  animation-duration: 26s;
 }
 
 @keyframes drift {
@@ -233,11 +242,11 @@ canvas#fx {
 
 .gift-halo {
   position: absolute;
-  width: 250px;
-  height: 250px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 77, 121, 0.42) 0%, rgba(246, 211, 139, 0.18) 45%, transparent 72%);
-  filter: blur(18px);
+  background: radial-gradient(circle, rgba(255, 77, 121, 0.36) 0%, rgba(246, 211, 139, 0.14) 40%, transparent 70%);
+  will-change: transform, opacity;
   animation: pulseHalo 3.2s ease-in-out infinite;
   pointer-events: none;
 }
@@ -457,15 +466,16 @@ canvas#fx {
   position: relative;
   padding: 32px 26px;
   border-radius: 28px;
-  background: linear-gradient(160deg, rgba(44, 18, 52, 0.72) 0%, rgba(22, 9, 28, 0.82) 100%);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  background: linear-gradient(160deg, rgba(44, 18, 52, 0.78) 0%, rgba(22, 9, 28, 0.88) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 20px 48px rgba(0, 0, 0, 0.46),
     0 0 0 1px rgba(255, 255, 255, 0.05) inset,
     0 1px 0 var(--glass-highlight) inset;
-  animation: cardReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  contain: layout style;
+  animation: cardReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .glass-panel::before {
@@ -479,21 +489,19 @@ canvas#fx {
   pointer-events: none;
 }
 
-.delay-1 { animation-delay: 0.12s; }
-.delay-2 { animation-delay: 0.24s; }
-.delay-3 { animation-delay: 0.36s; }
-.delay-4 { animation-delay: 0.48s; }
+.delay-1 { animation-delay: 0.10s; }
+.delay-2 { animation-delay: 0.20s; }
+.delay-3 { animation-delay: 0.30s; }
+.delay-4 { animation-delay: 0.40s; }
 
 @keyframes cardReveal {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.95);
-    filter: blur(6px);
+    transform: translate3d(0, 24px, 0) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -1172,9 +1180,9 @@ h1#nama {
   bottom: -110px;
   z-index: 3;
   pointer-events: none;
+  will-change: transform, opacity;
   animation: naik linear forwards;
   opacity: 0.85;
-  filter: drop-shadow(0 8px 16px rgba(255, 77, 121, 0.25));
 }
 
 .balon.round {
@@ -1200,16 +1208,19 @@ h1#nama {
 }
 
 @keyframes naik {
-  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
   12%  { opacity: 0.85; }
   85%  { opacity: 0.75; }
-  100% { transform: translateY(-120vh) translateX(var(--x)) rotate(var(--rot, 12deg)); opacity: 0; }
+  100% { transform: translate3d(var(--x), -120vh, 0) rotate(var(--rot, 12deg)); opacity: 0; }
 }
 
 @media (max-width: 520px) {
   .glass-panel {
     padding: 26px 18px;
     border-radius: 24px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(160deg, rgba(42, 17, 50, 0.90) 0%, rgba(20, 8, 26, 0.94) 100%);
   }
   .photo-frame {
     width: 144px;
@@ -1890,39 +1901,48 @@ function playSparkleChord() {
   [659.25, 783.99, 987.77, 1318.51].forEach((f, i) => playNote(f, i * 0.07, 0.9, 0.045));
 }
 
-/* ================= KANVAS BINTANG, KONFETI & KEMBANG API ================= */
+/* ================= KANVAS BINTANG, KONFETI & KEMBANG API (TEROPTIMASI) ================= */
 const cv = $("fx");
-const ctx = cv.getContext("2d");
+const ctx = cv.getContext("2d", { alpha: true });
 let W = 0, H = 0;
-let parts = [];
+const parts = [];
 let stars = [];
+const MAX_PARTS = 180;
+let rafId = 0;
+let lastStarDraw = 0;
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = () => CONFIG.warna[Math.floor(Math.random() * CONFIG.warna.length)];
 
 function initStars() {
-  const count = reduce ? 24 : Math.min(75, Math.floor((W * H) / 16000));
+  const maxStars = W < 640 ? 22 : 38;
+  const count = reduce ? 16 : Math.min(maxStars, Math.floor((W * H) / 28000));
   stars = Array.from({ length: count }, () => ({
     x: rnd(0, W),
     y: rnd(0, H),
-    r: rnd(0.7, 2.1),
+    r: rnd(0.8, 1.9),
     phase: rnd(0, Math.PI * 2),
-    speed: rnd(0.008, 0.024),
-    vy: rnd(-0.18, -0.04),
+    speed: rnd(0.015, 0.035),
+    vy: rnd(-0.22, -0.06),
     c: Math.random() > 0.35 ? "#fff6f8" : "#f6d38b"
   }));
 }
 
+let resizeTimer = null;
 function resize() {
-  const d = Math.min(devicePixelRatio || 1, 2);
+  const maxDpr = innerWidth < 640 ? 1 : 1.5;
+  const d = Math.min(devicePixelRatio || 1, maxDpr);
   W = innerWidth;
   H = innerHeight;
-  cv.width = W * d;
-  cv.height = H * d;
+  cv.width = Math.floor(W * d);
+  cv.height = Math.floor(H * d);
   ctx.setTransform(d, 0, 0, d, 0, 0);
   initStars();
 }
-addEventListener("resize", resize);
+addEventListener("resize", () => {
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(resize, 150);
+}, { passive: true });
 resize();
 
 function drawHeart(c, x, y, size, rot) {
@@ -1938,20 +1958,26 @@ function drawHeart(c, x, y, size, rot) {
   c.restore();
 }
 
-function confetti(x, y, n = 95) {
-  if (reduce) n = 22;
-  for (let i = 0; i < n; i++) {
+function pushPart(p) {
+  if (parts.length >= MAX_PARTS) parts.shift();
+  parts.push(p);
+}
+
+function confetti(x, y, n = 75) {
+  if (reduce) n = 18;
+  const count = W < 640 ? Math.min(n, 55) : n;
+  for (let i = 0; i < count; i++) {
     const a = rnd(-Math.PI * 0.95, -Math.PI * 0.05);
-    const v = rnd(4, 13.5);
-    const isHeart = Math.random() < 0.38;
-    parts.push({
+    const v = rnd(4, 13);
+    const isHeart = Math.random() < 0.36;
+    pushPart({
       x, y,
       vx: Math.cos(a) * v,
       vy: Math.sin(a) * v - rnd(1, 3),
       g: isHeart ? 0.16 : 0.22,
-      life: rnd(95, 165),
+      life: rnd(85, 145),
       c: pick(),
-      w: isHeart ? rnd(9, 15) : rnd(6, 11),
+      w: isHeart ? rnd(9, 14) : rnd(6, 10),
       h: rnd(4, 7),
       r: rnd(0, Math.PI * 2),
       vr: rnd(-0.14, 0.14),
@@ -1962,28 +1988,29 @@ function confetti(x, y, n = 95) {
 
 function firework(x, y, heartShape = Math.random() < 0.45) {
   const c = pick();
-  const n = reduce ? 20 : (heartShape ? 54 : 68);
+  const base = W < 640 ? (heartShape ? 34 : 42) : (heartShape ? 46 : 56);
+  const n = reduce ? 16 : base;
   for (let i = 0; i < n; i++) {
     let vx, vy;
     if (heartShape) {
       const t = (i / n) * Math.PI * 2;
       const hx = 16 * Math.pow(Math.sin(t), 3);
       const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-      const scale = rnd(0.22, 0.28);
+      const scale = rnd(0.22, 0.27);
       vx = hx * scale;
       vy = hy * scale;
     } else {
       const a = (i / n) * Math.PI * 2 + rnd(-0.05, 0.05);
-      const v = rnd(1.8, 6.6);
+      const v = rnd(1.8, 6.4);
       vx = Math.cos(a) * v;
       vy = Math.sin(a) * v;
     }
-    parts.push({
+    pushPart({
       x, y, vx, vy,
       g: 0.055,
-      life: rnd(50, 82),
+      life: rnd(45, 75),
       c: Math.random() < 0.2 ? "#fff6f8" : c,
-      w: rnd(2.2, 4),
+      w: rnd(2.2, 3.8),
       h: 3,
       r: 0,
       vr: 0,
@@ -1992,25 +2019,35 @@ function firework(x, y, heartShape = Math.random() < 0.45) {
   }
 }
 
-function loop() {
+function loop(now) {
+  rafId = requestAnimationFrame(loop);
+
+  /* Saat tidak ada konfeti/kembang api, cukup 24fps untuk bintang agar hemat CPU & baterai */
+  if (parts.length === 0) {
+    if (now - lastStarDraw < 42) return;
+    lastStarDraw = now;
+  }
+
   ctx.clearRect(0, 0, W, H);
 
-  for (const s of stars) {
+  for (let i = 0; i < stars.length; i++) {
+    const s = stars[i];
     s.phase += s.speed;
     if (!reduce) {
       s.y += s.vy;
       if (s.y < -4) { s.y = H + 4; s.x = rnd(0, W); }
     }
-    const alpha = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
-    ctx.globalAlpha = alpha;
+    ctx.globalAlpha = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
     ctx.fillStyle = s.c;
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  parts = parts.filter(p => p.life > 0 && p.y < H + 40);
-  for (const p of parts) {
+  /* Update & gambar partikel secara in-place tanpa alokasi array baru */
+  let writeIdx = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
     p.vy += p.g;
     p.x += p.vx;
     p.y += p.vy;
@@ -2018,7 +2055,10 @@ function loop() {
     p.r += p.vr;
     p.life--;
 
-    ctx.globalAlpha = Math.min(1, p.life / 28);
+    if (p.life <= 0 || p.y >= H + 40) continue;
+    parts[writeIdx++] = p;
+
+    ctx.globalAlpha = p.life < 28 ? p.life / 28 : 1;
     ctx.fillStyle = p.c;
 
     if (p.type === "k") {
@@ -2035,27 +2075,39 @@ function loop() {
       ctx.fill();
     }
   }
-
+  parts.length = writeIdx;
   ctx.globalAlpha = 1;
-  requestAnimationFrame(loop);
 }
-loop();
 
-function balon(n = 14) {
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  } else if (!rafId) {
+    rafId = requestAnimationFrame(loop);
+  }
+});
+rafId = requestAnimationFrame(loop);
+
+let activeBalloons = 0;
+const MAX_BALLOONS = 16;
+
+function balon(n = 10) {
   if (reduce) return;
-  for (let i = 0; i < n; i++) {
+  const quota = Math.min(n, MAX_BALLOONS - activeBalloons);
+  for (let i = 0; i < quota; i++) {
+    activeBalloons++;
     const b = document.createElement("div");
     const isHeart = Math.random() < 0.55;
     if (isHeart) {
       b.className = "balon heart-float";
       b.textContent = "♥";
-      b.style.cssText = `left:${rnd(4, 92)}%;color:${pick()};--sz:${rnd(20, 34)}px;--x:${rnd(-60, 60)}px;--rot:${rnd(-24, 24)}deg;animation-duration:${rnd(5.5, 9.5)}s;animation-delay:${rnd(0, 1.8)}s`;
+      b.style.cssText = `left:${rnd(4, 92)}%;color:${pick()};--sz:${rnd(20, 32)}px;--x:${rnd(-55, 55)}px;--rot:${rnd(-22, 22)}deg;animation-duration:${rnd(5.5, 9)}s;animation-delay:${rnd(0, 1.5)}s`;
     } else {
       b.className = "balon round";
-      b.style.cssText = `left:${rnd(4, 90)}%;background:${pick()};--x:${rnd(-55, 55)}px;--rot:${rnd(-10, 10)}deg;animation-duration:${rnd(6, 10)}s;animation-delay:${rnd(0, 1.8)}s`;
+      b.style.cssText = `left:${rnd(4, 90)}%;background:${pick()};--x:${rnd(-50, 50)}px;--rot:${rnd(-10, 10)}deg;animation-duration:${rnd(6, 9.5)}s;animation-delay:${rnd(0, 1.5)}s`;
     }
     document.body.appendChild(b);
-    setTimeout(() => b.remove(), 12500);
+    b.addEventListener("animationend", () => { b.remove(); activeBalloons = Math.max(0, activeBalloons - 1); }, { once: true });
   }
 }
 
@@ -2079,22 +2131,30 @@ function ketik(el, teks) {
   }, 40);
 }
 
-function hujanKembangApi(n = 6) {
+function hujanKembangApi(n = 5) {
   for (let i = 0; i < n; i++) {
-    setTimeout(() => firework(rnd(W * 0.14, W * 0.86), rnd(H * 0.14, H * 0.48), i % 2 === 0), i * 280);
+    setTimeout(() => firework(rnd(W * 0.14, W * 0.86), rnd(H * 0.14, H * 0.48), i % 2 === 0), i * 300);
   }
 }
 
-/* Efek tilt 3D halus pada kartu utama di desktop */
+/* Efek tilt 3D halus (di-throttle dengan requestAnimationFrame) */
 const cardEl = $("card");
 if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  let tiltRaf = 0, lastE = null;
   cardEl.addEventListener("pointermove", e => {
-    const r = cardEl.getBoundingClientRect();
-    const rx = (((e.clientY - r.top) / r.height) - 0.5) * -6;
-    const ry = (((e.clientX - r.left) / r.width) - 0.5) * 6;
-    cardEl.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-  });
+    lastE = e;
+    if (tiltRaf) return;
+    tiltRaf = requestAnimationFrame(() => {
+      tiltRaf = 0;
+      if (!lastE) return;
+      const r = cardEl.getBoundingClientRect();
+      const rx = (((lastE.clientY - r.top) / r.height) - 0.5) * -5;
+      const ry = (((lastE.clientX - r.left) / r.width) - 0.5) * 5;
+      cardEl.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+  }, { passive: true });
   cardEl.addEventListener("pointerleave", () => {
+    lastE = null;
     cardEl.style.transform = "";
   });
 }
