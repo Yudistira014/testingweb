@@ -967,6 +967,75 @@ h1#nama {
   color: var(--muted);
 }
 
+/* Mood Booster Interaktif */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mood-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.mood-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+
+.mood-btn.active {
+  background: linear-gradient(145deg, rgba(232, 69, 114, 0.28), rgba(236, 201, 132, 0.18));
+  border-color: var(--line-strong);
+  color: var(--gold-soft);
+}
+
+.mood-reply {
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(155deg, rgba(236, 201, 132, 0.10), rgba(232, 69, 114, 0.10));
+  text-align: center;
+  margin-bottom: 14px;
+  animation: fadeSoft 0.3s ease;
+}
+
+.mood-reply-title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.mood-reply-text {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ivory);
+}
+
+.quote-bar {
+  display: flex;
+  justify-content: center;
+}
+
 /* --- 4. Penutup Minimalis --- */
 .closing-box {
   padding: 20px 22px;
@@ -1235,12 +1304,25 @@ h1#nama {
   <!-- 3. Panel Bertab: Galeri • Catatan • Momen -->
   <section id="hubPanel" class="panel delay-2 hidden">
     <div class="tabs" role="tablist" aria-label="Bagian penyemangat">
-      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="galeri" id="tabGaleri">Galeri</button>
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="alasan" id="tabAlasan">Catatan Semangat</button>
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="momen" id="tabMomen">Langkah Hari Ini</button>
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="mood" id="tabMood">Mood</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="galeri" id="tabGaleri">Galeri</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="alasan" id="tabAlasan">Catatan</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="momen" id="tabMomen">Langkah</button>
     </div>
 
-    <div class="tab-pane" id="pane-galeri" role="tabpanel">
+    <div class="tab-pane" id="pane-mood" role="tabpanel">
+      <p class="pane-hint">Bagaimana perasaan Kakak hari ini? Pilih salah satu ya</p>
+      <div class="mood-grid" id="moodGrid"></div>
+      <div class="mood-reply hidden" id="moodReply">
+        <span class="mood-reply-title" id="moodReplyTitle"></span>
+        <p class="mood-reply-text" id="moodReplyText"></p>
+      </div>
+      <div class="quote-bar">
+        <button class="btn-ghost" id="quoteBtn" type="button">✦ Ambil Kutipan Semangat Acak</button>
+      </div>
+    </div>
+
+    <div class="tab-pane hidden" id="pane-galeri" role="tabpanel">
       <p class="pane-hint">Ketuk kartu untuk membaca pesan penyemangatnya</p>
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
@@ -1345,6 +1427,23 @@ const CONFIG = {
     { waktu: "Untuk Esok & Seterusnya", judul: "Terus Melangkah Maju", desc: "Semoga hari-hari Kakak ke depan selalu dipenuhi energi positif, kesehatan, dan keberhasilan." }
   ],
 
+  /* Pilihan perasaan (Mood Booster) */
+  moods: [
+    { ikon: "☁️", label: "Lagi Lelah", judul: "Istirahat Sejenak Ya, Kak", pesan: "Tidak apa-apa merasa lelah, itu tanda Kakak sudah berusaha keras. Tarik napas pelan, minum air hangat, dan izinkan diri beristirahat." },
+    { ikon: "✨", label: "Butuh Semangat", judul: "Kakak Pasti Bisa!", pesan: "Ingat seberapa jauh Kakak sudah melangkah. Hari ini mungkin menantang, tapi Kakak jauh lebih kuat dari yang Kakak kira." },
+    { ikon: "🌸", label: "Lagi Senang", judul: "Ikut Bahagia Mendengarnya!", pesan: "Semoga rasa senang dan ceria hari ini bertahan lama, menular ke sekitar, dan membawa lebih banyak kabar baik untuk Kakak." },
+    { ikon: "🌙", label: "Sedikit Cemas", judul: "Pelan-Pelan Saja, Kak", pesan: "Tidak semua hal harus selesai sekaligus hari ini. Fokus pada satu langkah kecil yang ada di depan, sisanya akan menemukan jalannya." }
+  ],
+
+  /* Kutipan semangat acak */
+  kutipanAcak: [
+    "Setiap hari adalah kesempatan baru untuk tumbuh dan bersinar lebih terang.",
+    "Langkah kecil yang konsisten selalu mengalahkan keraguan yang besar.",
+    "Jangan lupa tersenyum hari ini—senyummu membawa energi baik bagi sekitarmu.",
+    "Hal-hal indah butuh waktu; teruslah percaya pada proses yang sedang Kakak jalani.",
+    "Kakak pantas mendapatkan ketenangan, kebahagiaan, dan hasil terbaik dari setiap usaha."
+  ],
+
   penutup: "“Tetap semangat dan terus melangkah, Kak. Semoga setiap usaha hari ini berbuah kebahagiaan, kemudahan, dan keberhasilan.”"
 };
 /* ========================== */
@@ -1374,9 +1473,18 @@ function makeGalleryArt(index) {
   return "data:image/svg+xml;utf8," + encodeURIComponent(scenes[index % scenes.length]);
 }
 
+/* Sapaan otomatis sesuai waktu lokal */
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h >= 4 && h < 11) return "Selamat Pagi";
+  if (h >= 11 && h < 15) return "Selamat Siang";
+  if (h >= 15 && h < 18) return "Selamat Sore";
+  return "Selamat Malam";
+}
+
 /* Terapkan konfigurasi */
-$("stageLabel").textContent = CONFIG.label || "Kejutan Spesial";
-$("cardLabel").textContent = "✦ " + (CONFIG.label || "Khusus Untukmu") + " ✦";
+$("stageLabel").textContent = getGreeting() + " • " + (CONFIG.label || "Semangat Hari Ini");
+$("cardLabel").textContent = "✦ " + getGreeting() + " • " + (CONFIG.label || "Semangat Hari Ini") + " ✦";
 $("ajakan").textContent = CONFIG.ajakan || "Ada sesuatu untukmu.";
 $("nama").textContent = CONFIG.nama;
 $("judul").textContent = CONFIG.judul;
@@ -1412,13 +1520,16 @@ if (CONFIG.tanggalMulai) {
   }
 }
 
-/* ================= PANEL BERTAB: GALERI, CATATAN, MOMEN ================= */
+/* ================= PANEL BERTAB: MOOD, GALERI, CATATAN, MOMEN ================= */
+const moodData   = Array.isArray(CONFIG.moods)  ? CONFIG.moods  : [];
+const quoteData  = Array.isArray(CONFIG.kutipanAcak) ? CONFIG.kutipanAcak : [];
 const galeriData = Array.isArray(CONFIG.galeri) ? CONFIG.galeri : [];
 const alasanData = Array.isArray(CONFIG.alasan) ? CONFIG.alasan : [];
 const momenData  = Array.isArray(CONFIG.momen)  ? CONFIG.momen  : [];
 let currentLbIndex = 0;
 
 const availableTabs = [];
+if (moodData.length || quoteData.length) availableTabs.push("mood"); else $("tabMood").classList.add("hidden");
 if (galeriData.length) availableTabs.push("galeri"); else $("tabGaleri").classList.add("hidden");
 if (alasanData.length) availableTabs.push("alasan"); else $("tabAlasan").classList.add("hidden");
 if (momenData.length)  availableTabs.push("momen");  else $("tabMomen").classList.add("hidden");
@@ -1432,12 +1543,51 @@ if (availableTabs.length) {
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    ["galeri", "alasan", "momen"].forEach(k => {
+    ["mood", "galeri", "alasan", "momen"].forEach(k => {
       $("pane-" + k).classList.toggle("hidden", k !== name);
     });
   }
   tabBtns.forEach(b => b.addEventListener("click", () => selectTab(b.dataset.tab)));
   selectTab(availableTabs[0]);
+}
+
+/* Render Mood Booster & Kutipan Acak */
+const moodBtns = [];
+moodData.forEach((m, idx) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "mood-btn";
+  btn.textContent = `${m.ikon || "✦"} ${m.label}`;
+  btn.addEventListener("click", () => {
+    moodBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    $("moodReplyTitle").textContent = m.judul || "Untuk Kakak";
+    $("moodReplyText").textContent = m.pesan || "";
+    $("moodReply").classList.remove("hidden");
+    const r = btn.getBoundingClientRect();
+    playNote(659.25 + idx * 55, 0, 0.55, 0.045);
+    confetti(r.left + r.width / 2, r.top, 26);
+  });
+  moodBtns.push(btn);
+  $("moodGrid").appendChild(btn);
+});
+
+let lastQuoteIdx = -1;
+if (quoteData.length) {
+  $("quoteBtn").addEventListener("click", e => {
+    let idx = Math.floor(Math.random() * quoteData.length);
+    if (quoteData.length > 1 && idx === lastQuoteIdx) idx = (idx + 1) % quoteData.length;
+    lastQuoteIdx = idx;
+    moodBtns.forEach(b => b.classList.remove("active"));
+    $("moodReplyTitle").textContent = "✦ Kutipan Semangat Untukmu";
+    $("moodReplyText").textContent = "“" + quoteData[idx] + "”";
+    $("moodReply").classList.remove("hidden");
+    const r = e.currentTarget.getBoundingClientRect();
+    playNote(880, 0, 0.5, 0.04);
+    confetti(r.left + r.width / 2, r.top, 22);
+  });
+} else {
+  $("quoteBtn").classList.add("hidden");
 }
 
 /* Render Galeri */
@@ -1730,9 +1880,24 @@ function firework(x, y, heartShape = Math.random() < 0.45) {
   }
 }
 
+/* Bintang jatuh romantis berkala (sangat ringan) */
+let shootingStar = null;
+let nextShootAt = performance.now() + 3500;
+
 function loop(now) {
   rafId = requestAnimationFrame(loop);
-  if (parts.length === 0) {
+  if (!reduce && !shootingStar && now >= nextShootAt) {
+    shootingStar = {
+      x: rnd(W * 0.15, W * 0.85),
+      y: rnd(H * 0.05, H * 0.30),
+      vx: rnd(7, 11),
+      vy: rnd(3, 5),
+      life: 28,
+      maxLife: 28
+    };
+    nextShootAt = now + rnd(6500, 11000);
+  }
+  if (parts.length === 0 && !shootingStar) {
     if (now - lastStarDraw < 42) return;
     lastStarDraw = now;
   }
@@ -1744,6 +1909,22 @@ function loop(now) {
     ctx.globalAlpha = 0.2 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase));
     ctx.fillStyle = s.c;
     ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+  if (shootingStar) {
+    const st = shootingStar;
+    st.x += st.vx; st.y += st.vy; st.life--;
+    const a = Math.sin((st.life / st.maxLife) * Math.PI);
+    const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 6, st.y - st.vy * 6);
+    grad.addColorStop(0, `rgba(255, 247, 249, ${a.toFixed(2)})`);
+    grad.addColorStop(1, "rgba(236, 201, 132, 0)");
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(st.x, st.y);
+    ctx.lineTo(st.x - st.vx * 6, st.y - st.vy * 6);
+    ctx.stroke();
+    if (st.life <= 0) shootingStar = null;
   }
   let wIdx = 0;
   for (let i = 0; i < parts.length; i++) {
