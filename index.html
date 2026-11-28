@@ -47,7 +47,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Latar gradien tetap yang ringan (tanpa repaint saat scroll) */
+/* Latar gradien tetap yang ringan (semua aurora digabung di 1 layer statis, 0 beban animasi GPU) */
 body::before {
   content: "";
   position: fixed;
@@ -55,9 +55,10 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(circle at 18% 18%, rgba(232, 69, 114, 0.18), transparent 46%),
-    radial-gradient(circle at 82% 22%, rgba(236, 201, 132, 0.12), transparent 44%),
-    radial-gradient(circle at 50% 88%, rgba(186, 128, 245, 0.12), transparent 50%),
+    radial-gradient(circle at 16% 16%, rgba(232, 69, 114, 0.24), transparent 46%),
+    radial-gradient(circle at 84% 20%, rgba(236, 201, 132, 0.16), transparent 44%),
+    radial-gradient(circle at 78% 82%, rgba(236, 201, 132, 0.14), transparent 46%),
+    radial-gradient(circle at 22% 84%, rgba(186, 128, 245, 0.14), transparent 48%),
     radial-gradient(ellipse at 50% 30%, var(--bg-rose) 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
 }
 
@@ -66,45 +67,8 @@ body.revealed {
   overflow-y: auto;
 }
 
-/* Aurora lembut tanpa filter blur berat */
 .aurora {
-  position: fixed;
-  inset: -12%;
-  pointer-events: none;
-  z-index: -1;
-  overflow: hidden;
-  contain: strict;
-}
-
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.42;
-  will-change: transform;
-  animation: drift 20s ease-in-out infinite alternate;
-}
-
-.orb-1 {
-  width: 50vmax;
-  height: 50vmax;
-  background: radial-gradient(circle, rgba(232, 69, 114, 0.30) 0%, rgba(232, 69, 114, 0.08) 42%, transparent 70%);
-  top: -4%;
-  left: 2%;
-}
-
-.orb-2 {
-  width: 44vmax;
-  height: 44vmax;
-  background: radial-gradient(circle, rgba(236, 201, 132, 0.22) 0%, rgba(236, 201, 132, 0.06) 42%, transparent 70%);
-  bottom: -2%;
-  right: 2%;
-  animation-delay: -7s;
-  animation-duration: 24s;
-}
-
-@keyframes drift {
-  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
-  100% { transform: translate3d(4%, 4%, 0) scale(1.06); }
+  display: none;
 }
 
 canvas#fx {
@@ -114,8 +78,6 @@ canvas#fx {
   height: 100%;
   pointer-events: none;
   z-index: 6;
-  will-change: transform;
-  transform: translateZ(0);
 }
 
 .hidden {
@@ -451,10 +413,9 @@ canvas#fx {
   background: linear-gradient(165deg, rgba(42, 18, 50, 0.90) 0%, rgba(20, 8, 26, 0.94) 100%);
   border: 1px solid var(--line);
   box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.42),
+    0 16px 36px rgba(0, 0, 0, 0.38),
     0 1px 0 rgba(255, 255, 255, 0.08) inset;
-  contain: layout style paint;
-  animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: revealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .panel::before {
@@ -2118,14 +2079,14 @@ if (CONFIG.surat && CONFIG.surat.isi) {
   $("suratBtn").classList.add("hidden");
 }
 
-/* ================= KANVAS 120FPS (DELTA-TIME + SPRITE CACHE) ================= */
+/* ================= KANVAS RINGAN & MULUS (DELTA-TIME + SPRITE CACHE) ================= */
 const cv = $("fx");
-const ctx = cv.getContext("2d", { alpha: true, desynchronized: true }) || cv.getContext("2d", { alpha: true });
-let W = 0, H = 0, dpr = 1, rafId = 0, lastFrame = 0;
+const ctx = cv.getContext("2d", { alpha: true });
+let W = 0, H = 0, rafId = 0, lastFrame = 0;
 const parts = [];
 let stars = [];
 let petals = [];
-const MAX_PARTS = 175;
+const MAX_PARTS = 120;
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = () => CONFIG.warna[Math.floor(Math.random() * CONFIG.warna.length)];
@@ -2184,10 +2145,9 @@ function initStars() {
 
 let resizeTimer = null;
 function resize() {
-  dpr = Math.min(devicePixelRatio || 1, innerWidth < 640 ? 1 : 1.5);
   W = innerWidth; H = innerHeight;
-  cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cv.width = W; cv.height = H;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   initStars();
 }
 addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); }, { passive: true });
@@ -2248,7 +2208,8 @@ function spawnShootingStar() {
 function loop(now) {
   rafId = requestAnimationFrame(loop);
 
-  /* Delta-time dinormalisasi ke 60fps = 1.0 agar kecepatan identik & ultra-mulus di 60/90/120/144Hz */
+  /* Kunci halus di 60fps agar tetap ringan & stabil di layar 60/120/144Hz */
+  if (lastFrame && now - lastFrame < 15.8) return;
   const dt = lastFrame ? Math.min((now - lastFrame) / 16.6667, 2.5) : 1;
   lastFrame = now;
 
@@ -2257,10 +2218,10 @@ function loop(now) {
     nextShootAt = now + rnd(6500, 11000);
   }
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, W, H);
 
-  /* Bintang berkelip (fillRect jauh lebih cepat dari arc) */
+  /* Bintang berkelip */
   for (let i = 0; i < stars.length; i++) {
     const s = stars[i];
     s.phase += s.speed * dt;
@@ -2273,7 +2234,7 @@ function loop(now) {
     ctx.fillRect(s.x, s.y, s.r, s.r);
   }
 
-  /* Kelopak mawar lembut (drawImage dari sprite cache tanpa save/restore) */
+  /* Kelopak mawar lembut (drawImage dari sprite cache) */
   for (let i = 0; i < petals.length; i++) {
     const pt = petals[i];
     pt.sway += pt.swaySpd * dt;
@@ -2284,16 +2245,16 @@ function loop(now) {
     if (pt.x < -18) pt.x = W + 14;
     else if (pt.x > W + 18) pt.x = -14;
 
-    const cos = Math.cos(pt.rot) * pt.sc * dpr;
-    const sin = Math.sin(pt.rot) * pt.sc * dpr;
+    const cos = Math.cos(pt.rot) * pt.sc;
+    const sin = Math.sin(pt.rot) * pt.sc;
     ctx.globalAlpha = pt.a;
-    ctx.setTransform(cos, sin, -sin, cos, pt.x * dpr, pt.y * dpr);
+    ctx.setTransform(cos, sin, -sin, cos, pt.x, pt.y);
     ctx.drawImage(pt.sp, -12, -8);
   }
 
   /* Bintang jatuh */
   if (shootingStar) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     const st = shootingStar;
     st.x += st.vx * dt; st.y += st.vy * dt; st.life -= dt;
     if (st.life <= 0) {
@@ -2327,27 +2288,27 @@ function loop(now) {
 
     ctx.globalAlpha = p.life < 28 ? p.life / 28 : 1;
     if (p.type === "k") {
-      const cos = Math.cos(p.r) * dpr;
-      const sin = Math.sin(p.r) * dpr;
+      const cos = Math.cos(p.r);
+      const sin = Math.sin(p.r);
       ctx.fillStyle = p.c;
-      ctx.setTransform(cos, sin, -sin, cos, p.x * dpr, p.y * dpr);
+      ctx.setTransform(cos, sin, -sin, cos, p.x, p.y);
       ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h * Math.abs(Math.cos(p.r * 1.4)));
     } else if (p.type === "h") {
       const sp = p.sp || (p.sp = getHeartSprite(p.c));
-      const sc = (p.w / 22) * dpr;
+      const sc = p.w / 22;
       const ang = p.r * 0.35;
       const cos = Math.cos(ang) * sc;
       const sin = Math.sin(ang) * sc;
-      ctx.setTransform(cos, sin, -sin, cos, p.x * dpr, p.y * dpr);
+      ctx.setTransform(cos, sin, -sin, cos, p.x, p.y);
       ctx.drawImage(sp, -14, -14);
     } else {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = p.c;
       ctx.fillRect(p.x - p.w * 0.5, p.y - p.w * 0.5, p.w, p.w);
     }
   }
   parts.length = wIdx;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
 }
 
@@ -2404,23 +2365,24 @@ function hujanKembangApi(n = 5) {
   }
 }
 
-/* Efek tilt 3D halus (rAF-throttled) */
+/* Efek tilt 3D halus (cache rect agar tidak memicu reflow tiap frame) */
 const cardEl = $("card");
 if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let tiltRaf = 0, lastE = null;
+  let tiltRaf = 0, lastE = null, cardRect = null;
+  cardEl.addEventListener("pointerenter", () => { cardRect = cardEl.getBoundingClientRect(); }, { passive: true });
   cardEl.addEventListener("pointermove", e => {
     lastE = e;
     if (tiltRaf) return;
     tiltRaf = requestAnimationFrame(() => {
       tiltRaf = 0;
       if (!lastE) return;
-      const r = cardEl.getBoundingClientRect();
+      const r = cardRect || (cardRect = cardEl.getBoundingClientRect());
       const rx = (((lastE.clientY - r.top) / r.height) - 0.5) * -4.5;
       const ry = (((lastE.clientX - r.left) / r.width) - 0.5) * 4.5;
       cardEl.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     });
   }, { passive: true });
-  cardEl.addEventListener("pointerleave", () => { lastE = null; cardEl.style.transform = ""; });
+  cardEl.addEventListener("pointerleave", () => { lastE = null; cardRect = null; cardEl.style.transform = ""; });
 }
 
 /* ================= INTERAKSI UTAMA ================= */
