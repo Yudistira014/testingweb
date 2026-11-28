@@ -1036,6 +1036,232 @@ h1#nama {
   justify-content: center;
 }
 
+/* Kartu Harapan / Wish Interaktif */
+#wishSection {
+  padding: 22px 20px;
+}
+
+.wish-head {
+  margin-bottom: 14px;
+}
+
+.wish-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+.wish-sub {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.wish-form {
+  display: flex;
+  gap: 8px;
+}
+
+.wish-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(12, 5, 16, 0.52);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.86rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.wish-input::placeholder {
+  color: rgba(255, 240, 245, 0.45);
+}
+
+.wish-input:focus {
+  outline: none;
+  border-color: var(--line-strong);
+  background: rgba(16, 7, 22, 0.72);
+}
+
+.wish-btn {
+  flex-shrink: 0;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ecc984 0%, #e84572 100%);
+  color: #1a0b20;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(232, 69, 114, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wish-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(236, 201, 132, 0.36);
+}
+
+.wish-btn:active {
+  transform: scale(0.96);
+}
+
+.wish-status {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: var(--gold-soft);
+  animation: fadeSoft 0.3s ease;
+}
+
+/* Lentera teks harapan yang melayang ke langit */
+.wish-float {
+  position: fixed;
+  left: 50%;
+  bottom: 24%;
+  z-index: 15;
+  max-width: min(320px, 86vw);
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(135deg, rgba(44, 18, 52, 0.92), rgba(24, 10, 30, 0.95));
+  color: var(--gold-soft);
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 26px rgba(236, 201, 132, 0.28);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: wishRise 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wishRise {
+  0%   { opacity: 0; transform: translate3d(-50%, 16px, 0) scale(0.88); }
+  14%  { opacity: 1; transform: translate3d(-50%, -18px, 0) scale(1); }
+  75%  { opacity: 0.9; transform: translate3d(-50%, -44vh, 0) scale(0.98); }
+  100% { opacity: 0; transform: translate3d(-50%, -68vh, 0) scale(0.86); }
+}
+
+@media (max-width: 460px) {
+  .wish-form {
+    flex-direction: column;
+  }
+}
+
+/* Baris Kalimat Puitis (Romantic Whisper) */
+.whisper-bar {
+  padding: 2px 14px;
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whisper-text {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--blush);
+  opacity: 0.88;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.whisper-text.fading {
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+}
+
+/* Tombol & Modal Surat Rahasia Bersegel Lilin Emas */
+.wax-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-color: var(--line-strong);
+}
+
+.wax-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4d1, #ecc984 58%, #b3802f 100%);
+  color: #2a0d1e;
+  font-size: 0.68rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.letter-dialog {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: 84dvh;
+  overflow-y: auto;
+  padding: 34px 26px 28px;
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(44, 19, 52, 0.96) 0%, rgba(22, 9, 28, 0.98) 100%);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), 0 0 0 6px rgba(236, 201, 132, 0.06) inset;
+  text-align: center;
+}
+
+.wax-seal-lg {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6d9, #ecc984 55%, #a87526 100%);
+  color: #361024;
+  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(236, 201, 132, 0.35), 0 0 0 4px rgba(236, 201, 132, 0.16);
+}
+
+.letter-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.letter-title {
+  margin: 0 0 14px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+.letter-body {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: rgba(255, 246, 248, 0.9);
+  white-space: pre-line;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 246, 248, 0.04);
+  border: 1px solid var(--line);
+}
+
+.letter-sign {
+  margin: 0 0 18px;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.85rem;
+  color: var(--gold-soft);
+}
+
 /* --- 4. Penutup Minimalis --- */
 .closing-box {
   padding: 20px 22px;
@@ -1283,9 +1509,15 @@ h1#nama {
     <p id="dari"></p>
     <div class="actions">
       <button id="lagi" type="button">Kejutan lagi!</button>
+      <button id="suratBtn" class="btn-ghost wax-btn" type="button"><span class="wax-dot" aria-hidden="true">♥</span> Surat Kecil</button>
       <button id="peluk" class="btn-ghost" type="button">Kirim ♥</button>
     </div>
   </section>
+
+  <!-- Baris Kalimat Puitis Berjalan Lembut -->
+  <div id="whisperBar" class="whisper-bar hidden" aria-live="polite">
+    <p id="whisperText" class="whisper-text"></p>
+  </div>
 
   <!-- 2. Strip Waktu Kita -->
   <section id="waktuSection" class="panel delay-1 hidden">
@@ -1338,7 +1570,20 @@ h1#nama {
     </div>
   </section>
 
-  <!-- 4. Penutup -->
+  <!-- 4. Kartu Harapan / Wish Interaktif -->
+  <section id="wishSection" class="panel delay-3">
+    <div class="wish-head">
+      <h2 class="wish-title">✦ Titip Harapan Hari Ini</h2>
+      <p class="wish-sub">Tulis satu doa atau harapan, lalu terbangkan ke langit</p>
+    </div>
+    <form class="wish-form" id="wishForm" autocomplete="off">
+      <input class="wish-input" id="wishInput" type="text" maxlength="90" placeholder="Semoga hari ini..." aria-label="Tulis harapan atau doa hari ini">
+      <button class="wish-btn" id="wishBtn" type="submit">Terbangkan ✨</button>
+    </form>
+    <p class="wish-status hidden" id="wishStatus" aria-live="polite"></p>
+  </section>
+
+  <!-- 5. Penutup -->
   <footer class="panel closing-box delay-3">
     <p class="closing-quote" id="penutupText"></p>
     <button id="ulangBtn" class="btn-ghost" type="button">✦ Buka Kotak Lagi</button>
@@ -1360,6 +1605,19 @@ h1#nama {
         <button class="lb-btn" id="lbNext" type="button">Berikutnya →</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Modal Surat Rahasia Bersegel Lilin Emas -->
+<div id="letterModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Surat kecil spesial">
+  <div class="letter-dialog">
+    <button class="lb-btn lb-close" id="letterClose" type="button" aria-label="Tutup surat">✕</button>
+    <div class="wax-seal-lg" aria-hidden="true">♥</div>
+    <span class="letter-eyebrow">Surat Kecil Untukmu</span>
+    <h3 class="letter-title" id="letterTitle"></h3>
+    <p class="letter-body" id="letterBody"></p>
+    <p class="letter-sign" id="letterSign"></p>
+    <button class="btn-ghost" id="letterDone" type="button">Simpan di Hati ♥</button>
   </div>
 </div>
 
@@ -1443,6 +1701,21 @@ const CONFIG = {
     "Hal-hal indah butuh waktu; teruslah percaya pada proses yang sedang Kakak jalani.",
     "Kakak pantas mendapatkan ketenangan, kebahagiaan, dan hasil terbaik dari setiap usaha."
   ],
+
+  /* Baris kalimat puitis yang berganti lembut */
+  bisikan: [
+    "✦ Semoga langkah Kakak hari ini selalu ringan dan penuh senyum ✦",
+    "✦ Di antara riuhnya hari, semoga hati Kakak selalu merasa tenang ✦",
+    "✦ Hal-hal baik sedang pelan-pelan mendekat ke arah Kakak ✦",
+    "✦ Tetap bersinar dengan caramu sendiri yang begitu hangat ✦"
+  ],
+
+  /* Isi surat rahasia bersegel lilin emas */
+  surat: {
+    judul: "Sebuah Surat Kecil untuk Kakak",
+    isi: "Halo Kak,\n\nHanya ingin mengingatkan hal sederhana yang mungkin kadang terlupa di tengah sibuknya hari: Kakak sudah berjuang dengan sangat baik sejauh ini.\n\nKalau hari ini terasa sedikit berat, tidak apa-apa untuk melangkah pelan dan beristirahat sejenak. Semoga setiap lelah segera diganti dengan ketenangan, senyum yang tulus, dan kabar-kabar baik yang membahagiakan.\n\nTetap ceria, tetap jaga kesehatan, dan teruslah semangat ya, Kak.",
+    tandaTangan: "Dengan hangat,"
+  },
 
   penutup: "“Tetap semangat dan terus melangkah, Kak. Semoga setiap usaha hari ini berbuah kebahagiaan, kemudahan, dan keberhasilan.”"
 };
@@ -1804,13 +2077,59 @@ function playSparkleChord() {
   [659.25, 783.99, 987.77, 1318.51].forEach((f, i) => playNote(f, i * 0.07, 0.85, 0.04));
 }
 
+/* ================= ROMANTIC WHISPER & SURAT RAHASIA ================= */
+const bisikanData = Array.isArray(CONFIG.bisikan) ? CONFIG.bisikan : [];
+if (bisikanData.length > 0) {
+  $("whisperBar").classList.remove("hidden");
+  let wIdx = 0;
+  const wEl = $("whisperText");
+  wEl.textContent = bisikanData[0];
+  if (bisikanData.length > 1 && !reduce) {
+    setInterval(() => {
+      if (document.hidden || $("experience").classList.contains("hidden")) return;
+      wEl.classList.add("fading");
+      setTimeout(() => {
+        wIdx = (wIdx + 1) % bisikanData.length;
+        wEl.textContent = bisikanData[wIdx];
+        wEl.classList.remove("fading");
+      }, 520);
+    }, 5200);
+  }
+}
+
+if (CONFIG.surat && CONFIG.surat.isi) {
+  $("letterTitle").textContent = CONFIG.surat.judul || "Surat Kecil Untukmu";
+  $("letterBody").textContent = CONFIG.surat.isi;
+  $("letterSign").textContent = CONFIG.surat.tandaTangan || "";
+
+  const openLetter = () => {
+    $("letterModal").classList.remove("hidden");
+    playSparkleChord();
+    confetti(W / 2, H * 0.35, 36);
+  };
+  const closeLetter = () => $("letterModal").classList.add("hidden");
+
+  $("suratBtn").addEventListener("click", openLetter);
+  $("letterClose").addEventListener("click", closeLetter);
+  $("letterDone").addEventListener("click", () => {
+    closeLetter();
+    playNote(880, 0, 0.5, 0.045);
+    confetti(W / 2, H * 0.5, 32);
+  });
+  $("letterModal").addEventListener("click", e => { if (e.target === $("letterModal")) closeLetter(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !$("letterModal").classList.contains("hidden")) closeLetter(); });
+} else {
+  $("suratBtn").classList.add("hidden");
+}
+
 /* ================= KANVAS PARTIKEL TEROPTIMASI ================= */
 const cv = $("fx");
 const ctx = cv.getContext("2d", { alpha: true });
 let W = 0, H = 0, rafId = 0, lastStarDraw = 0;
 const parts = [];
 let stars = [];
-const MAX_PARTS = 170;
+let petals = [];
+const MAX_PARTS = 175;
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = () => CONFIG.warna[Math.floor(Math.random() * CONFIG.warna.length)];
@@ -1822,6 +2141,17 @@ function initStars() {
     x: rnd(0, W), y: rnd(0, H), r: rnd(0.8, 1.8),
     phase: rnd(0, Math.PI * 2), speed: rnd(0.015, 0.032), vy: rnd(-0.2, -0.05),
     c: Math.random() > 0.35 ? "#fff7f9" : "#ecc984"
+  }));
+  const petalCount = reduce ? 0 : (W < 640 ? 9 : 14);
+  const petalColors = ["#f9c6d3", "#f48fb1", "#e84572", "#fde2e8"];
+  petals = Array.from({ length: petalCount }, () => ({
+    x: rnd(0, W), y: rnd(-H * 0.2, H),
+    rx: rnd(5, 9), ry: rnd(3, 5.2),
+    vy: rnd(0.45, 0.95), vx: rnd(-0.25, 0.25),
+    sway: rnd(0, Math.PI * 2), swaySpd: rnd(0.014, 0.028),
+    rot: rnd(0, Math.PI * 2), vr: rnd(-0.025, 0.025),
+    a: rnd(0.24, 0.5),
+    c: petalColors[Math.floor(Math.random() * petalColors.length)]
   }));
 }
 
@@ -1884,21 +2214,26 @@ function firework(x, y, heartShape = Math.random() < 0.45) {
 let shootingStar = null;
 let nextShootAt = performance.now() + 3500;
 
+function spawnShootingStar() {
+  if (reduce) return;
+  shootingStar = {
+    x: rnd(W * 0.12, W * 0.78),
+    y: rnd(H * 0.06, H * 0.28),
+    vx: rnd(7.5, 11.5),
+    vy: rnd(3, 5),
+    life: 28,
+    maxLife: 28
+  };
+}
+
 function loop(now) {
   rafId = requestAnimationFrame(loop);
   if (!reduce && !shootingStar && now >= nextShootAt) {
-    shootingStar = {
-      x: rnd(W * 0.15, W * 0.85),
-      y: rnd(H * 0.05, H * 0.30),
-      vx: rnd(7, 11),
-      vy: rnd(3, 5),
-      life: 28,
-      maxLife: 28
-    };
+    spawnShootingStar();
     nextShootAt = now + rnd(6500, 11000);
   }
   if (parts.length === 0 && !shootingStar) {
-    if (now - lastStarDraw < 42) return;
+    if (now - lastStarDraw < 34) return;
     lastStarDraw = now;
   }
   ctx.clearRect(0, 0, W, H);
@@ -1909,6 +2244,26 @@ function loop(now) {
     ctx.globalAlpha = 0.2 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase));
     ctx.fillStyle = s.c;
     ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+  /* Kelopak mawar lembut melayang pelan */
+  for (let i = 0; i < petals.length; i++) {
+    const pt = petals[i];
+    pt.sway += pt.swaySpd;
+    pt.y += pt.vy;
+    pt.x += pt.vx + Math.sin(pt.sway) * 0.45;
+    pt.rot += pt.vr;
+    if (pt.y > H + 18) { pt.y = -14; pt.x = rnd(0, W); }
+    if (pt.x < -18) pt.x = W + 14;
+    else if (pt.x > W + 18) pt.x = -14;
+    ctx.save();
+    ctx.globalAlpha = pt.a;
+    ctx.fillStyle = pt.c;
+    ctx.translate(pt.x, pt.y);
+    ctx.rotate(pt.rot);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, pt.rx, pt.ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
   if (shootingStar) {
     const st = shootingStar;
@@ -2074,11 +2429,66 @@ $("photoFrame").addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); burstFromPhoto(e); }
 });
 
-addEventListener("pointerdown", e => {
-  if (!$("experience").classList.contains("hidden") && (e.target === document.body || e.target === $("experience"))) {
-    firework(e.clientX, e.clientY);
+/* Interaksi Kartu Harapan / Wish */
+$("wishForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const input = $("wishInput");
+  const teks = input.value.trim();
+  if (!teks) {
+    input.focus();
+    return;
   }
+
+  const tag = document.createElement("div");
+  tag.className = "wish-float";
+  tag.textContent = "✦ " + teks + " ✦";
+  document.body.appendChild(tag);
+  tag.addEventListener("animationend", () => tag.remove(), { once: true });
+
+  const r = $("wishBtn").getBoundingClientRect();
+  confetti(r.left + r.width / 2, r.top, 48);
+  spawnShootingStar();
+  playSparkleChord();
+
+  $("wishStatus").textContent = "Harapan Kakak sudah diterbangkan ke langit. Semoga segera terwujud ✨";
+  $("wishStatus").classList.remove("hidden");
+  input.value = "";
 });
+
+/* Kilau bintang & hati mini saat layar disentuh/digeser (throttled agar ringan) */
+if (!reduce) {
+  let lastSpark = 0;
+  const spawnTrail = (x, y) => {
+    const now = performance.now();
+    if (now - lastSpark < 48) return;
+    lastSpark = now;
+    const isHeart = Math.random() < 0.35;
+    pushPart({
+      x: x + rnd(-4, 4), y: y + rnd(-4, 4),
+      vx: rnd(-0.6, 0.6), vy: rnd(-1.1, -0.2),
+      g: 0.015, life: rnd(26, 42),
+      c: isHeart ? "#f9c6d3" : "#ecc984",
+      w: isHeart ? rnd(7, 10) : rnd(2.2, 3.6),
+      h: 3, r: rnd(-0.4, 0.4), vr: rnd(-0.04, 0.04),
+      type: isHeart ? "h" : "f"
+    });
+  };
+  addEventListener("pointermove", e => {
+    if (e.buttons > 0 || e.pointerType === "touch") spawnTrail(e.clientX, e.clientY);
+  }, { passive: true });
+  addEventListener("pointerdown", e => {
+    spawnTrail(e.clientX, e.clientY);
+    if (!$("experience").classList.contains("hidden") && (e.target === document.body || e.target === $("experience"))) {
+      firework(e.clientX, e.clientY);
+    }
+  });
+} else {
+  addEventListener("pointerdown", e => {
+    if (!$("experience").classList.contains("hidden") && (e.target === document.body || e.target === $("experience"))) {
+      firework(e.clientX, e.clientY);
+    }
+  });
+}
 </script>
 </body>
 </html>
