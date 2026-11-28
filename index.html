@@ -1234,24 +1234,24 @@ h1#nama {
 
   <!-- 3. Panel Bertab: Galeri • Catatan • Momen -->
   <section id="hubPanel" class="panel delay-2 hidden">
-    <div class="tabs" role="tablist" aria-label="Bagian kenangan">
+    <div class="tabs" role="tablist" aria-label="Bagian penyemangat">
       <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="galeri" id="tabGaleri">Galeri</button>
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="alasan" id="tabAlasan">Catatan Hati</button>
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="momen" id="tabMomen">Jejak Momen</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="alasan" id="tabAlasan">Catatan Semangat</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="momen" id="tabMomen">Langkah Hari Ini</button>
     </div>
 
     <div class="tab-pane" id="pane-galeri" role="tabpanel">
-      <p class="pane-hint">Ketuk foto untuk melihat detail dan ceritanya</p>
+      <p class="pane-hint">Ketuk kartu untuk membaca pesan penyemangatnya</p>
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
 
     <div class="tab-pane hidden" id="pane-alasan" role="tabpanel">
-      <p class="pane-hint">Ketuk setiap kartu untuk membuka pesan kecilnya</p>
+      <p class="pane-hint">Ketuk setiap kartu untuk membuka pengingat baiknya</p>
       <div class="reasons-grid" id="reasonsGrid"></div>
     </div>
 
     <div class="tab-pane hidden" id="pane-momen" role="tabpanel">
-      <p class="pane-hint">Langkah-langkah kecil yang selalu ingin diingat</p>
+      <p class="pane-hint">Pengingat kecil untuk menemani langkah hari ini</p>
       <div class="timeline" id="timelineList"></div>
     </div>
   </section>
@@ -1284,14 +1284,14 @@ h1#nama {
 <script>
 /* ====== UBAH DI SINI ====== */
 const CONFIG = {
-  label:  "Khusus Untukmu",
+  label:  "Semangat Hari Ini",
   nama:   "Halo Kak",
   judul:  "Semangat untuk hari ini!",
-  pesan:  "Semoga selalu ceria dan selalu semangat.",
-  dari:   "Dari: seseorang yang menyayangimu",
+  pesan:  "Semoga selalu ceria dan selalu semangat.\nApa pun yang sedang Kakak perjuangkan hari ini, semoga dimudahkan dan berjalan lancar.",
+  dari:   "Dari: seseorang yang selalu mendukungmu",
   foto:   "",                               // nama file foto (mis. "foto.jpg") atau link. Kosong = ilustrasi romantis
-  ajakan: "Ada sesuatu yang spesial untukmu.",
-  tombol: "Kejutan lagi!",
+  ajakan: "Ada sedikit penyemangat spesial untuk Kakak.",
+  tombol: "Tambah Semangat!",
   musik:  true,
   lagu:   "musik/tes.mp3",                  // file musik lokal di folder musik/ atau link YouTube
   judulLagu: "Kota Ini Tak Sama Tanpamu",
@@ -1300,52 +1300,52 @@ const CONFIG = {
 
   /* Penghitung waktu: "hari-ini" untuk mulai hari ke-0, atau "YYYY-MM-DD", atau "" untuk sembunyikan */
   tanggalMulai: "hari-ini",
-  judulWaktu:   "Awal Cerita Kita",
+  judulWaktu:   "Perjalanan Hari Ini",
 
-  /* Galeri kenangan */
+  /* Galeri penyemangat */
   galeri: [
     {
       foto: "",
-      tanggal: "Kenangan 01",
-      judul: "Senja Pertama Kita",
-      cerita: "Langit sore hari itu terasa lebih hangat hanya karena kamu ada di sampingku."
+      tanggal: "Pesan 01",
+      judul: "Langkah Kecil Itu Berarti",
+      cerita: "Tidak perlu terburu-buru. Setiap langkah kecil yang Kakak ambil hari ini tetap membawa Kakak lebih dekat ke tujuan."
     },
     {
       foto: "",
-      tanggal: "Kenangan 02",
-      judul: "Tawa di Bawah Bintang",
-      cerita: "Obrolan sederhana yang tidak pernah terasa membosankan, bahkan sampai larut malam."
+      tanggal: "Pesan 02",
+      judul: "Tetap Bersinar di Tengah Lelah",
+      cerita: "Kalau hari ini terasa sedikit berat, tidak apa-apa berhenti sejenak untuk menarik napas. Kakak sudah bertahan dengan sangat baik."
     },
     {
       foto: "",
-      tanggal: "Kenangan 03",
-      judul: "Langkah Kecil Bersama",
-      cerita: "Setiap perjalanan selalu terasa seperti pulang selama aku menggenggam tanganmu."
+      tanggal: "Pesan 03",
+      judul: "Percaya Pada Diri Sendiri",
+      cerita: "Kakak punya kekuatan dan kemampuan yang luar biasa untuk melewati setiap tantangan di depan."
     },
     {
       foto: "",
-      tanggal: "Kenangan 04",
-      judul: "Hari Spesialmu",
-      cerita: "Semoga semakin banyak cerita indah yang bisa kita tulis dan simpan bersama."
+      tanggal: "Pesan 04",
+      judul: "Hari Baik Sedang Menanti",
+      cerita: "Terus melangkah dengan hati yang tenang dan ceria. Hal-hal baik sedang dalam perjalanan menuju Kakak."
     }
   ],
 
-  /* Catatan hati (ketuk untuk membuka) */
+  /* Catatan semangat (ketuk untuk membuka) */
   alasan: [
-    { ikon: "✦", label: "Pesan #1", teks: "Senyummu selalu punya cara paling sederhana untuk menenangkan hariku." },
-    { ikon: "♥", label: "Pesan #2", teks: "Terima kasih sudah selalu sabar, hangat, dan jadi tempat ternyaman untuk bercerita." },
-    { ikon: "☾", label: "Pesan #3", teks: "Bersamamu, hal-hal kecil yang biasa saja selalu terasa istimewa." },
-    { ikon: "❀", label: "Pesan #4", teks: "Aku selalu mendoakan kesehatan, kebahagiaan, dan segala impian baikmu terwujud." }
+    { ikon: "✦", label: "Semangat #1", teks: "Kakak hebat sudah sampai di titik ini. Jangan lupa bangga pada diri sendiri hari ini." },
+    { ikon: "♥", label: "Semangat #2", teks: "Tetap jaga kesehatan, jangan lupa makan tepat waktu, dan beri waktu istirahat untuk diri sendiri ya, Kak." },
+    { ikon: "☾", label: "Semangat #3", teks: "Sekecil apa pun progres hari ini, tetap pantas dirayakan. Pelan-pelan asal terus maju." },
+    { ikon: "❀", label: "Semangat #4", teks: "Semoga setiap lelah Kakak hari ini segera terbayar dengan senyum dan kabar baik." }
   ],
 
-  /* Jejak momen */
+  /* Langkah penyemangat */
   momen: [
-    { waktu: "Awal Cerita", judul: "Pertama Kali Bertemu", desc: "Siapa sangka pertemuan sederhana itu menjadi awal dari cerita terindah." },
-    { waktu: "Favoritku", judul: "Setiap Tawa & Obrolan", desc: "Momen-momen kecil yang membuatku sadar betapa beruntungnya aku mengenalmu." },
-    { waktu: "Hari Ini & Seterusnya", judul: "Babak Baru yang Lebih Indah", desc: "Selamat merayakan harimu. Mari terus melangkah dan merayakan banyak hari baik bersama." }
+    { waktu: "Pagi Ini", judul: "Awali dengan Senyum", desc: "Mulai hari dengan pikiran tenang dan keyakinan bahwa semuanya akan berjalan dengan baik." },
+    { waktu: "Sepanjang Hari", judul: "Lakukan yang Terbaik", desc: "Fokus pada satu hal dalam satu waktu. Tidak harus sempurna, yang penting terus berusaha dengan tulus." },
+    { waktu: "Untuk Esok & Seterusnya", judul: "Terus Melangkah Maju", desc: "Semoga hari-hari Kakak ke depan selalu dipenuhi energi positif, kesehatan, dan keberhasilan." }
   ],
 
-  penutup: "“Terima kasih atas segala kebaikan dan kehadiran Kakak. Semoga hari-hari ke depan selalu dipenuhi kebahagiaan dan kemudahan.”"
+  penutup: "“Tetap semangat dan terus melangkah, Kak. Semoga setiap usaha hari ini berbuah kebahagiaan, kemudahan, dan keberhasilan.”"
 };
 /* ========================== */
 
